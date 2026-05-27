@@ -1,0 +1,43 @@
+.cb-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cb {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--border);
+  border-radius: 5px;
+  cursor: pointer;
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, border-color 0.15s;
+  flex-shrink: 0;
+}
+
+.cb--checked {
+  background: var(--blue);
+  border-color: var(--blue);
+}
+
+.cb--indeterminate {
+  border-color: var(--blue);
+}
+
+.cb__icon {
+  color: #fff;
+  font-size: 11px;
+  line-height: 1;
+}
+
+.cb__icon--dash {
+  color: var(--blue);
+  font-size: 9px;
+}
+.cb-wrap {
+  cursor: pointer;
+  user-select: none;
+}

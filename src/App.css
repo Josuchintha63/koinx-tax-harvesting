@@ -1,0 +1,17 @@
+.cards-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.error-state {
+  padding: 40px;
+  text-align: center;
+  color: var(--red);
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .cards-row { grid-template-columns: 1fr; }
+}

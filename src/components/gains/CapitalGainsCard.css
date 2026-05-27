@@ -1,0 +1,222 @@
+.card {
+  border-radius: 20px;
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+}
+
+.card--dark {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+}
+
+.card--blue {
+  background: linear-gradient(135deg, #1236a8 0%, #1e6bff 60%, #3d82ff 100%);
+}
+
+.card--blue::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 180px; height: 180px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 50%;
+}
+
+.card--blue::after {
+  content: '';
+  position: absolute;
+  bottom: -60px; left: -20px;
+  width: 220px; height: 220px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 50%;
+}
+
+.card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.card__title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.card--blue .card__title { color: rgba(255,255,255,0.9); }
+
+.card__badge {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  text-transform: uppercase;
+}
+
+.card--dark .card__badge {
+  background: var(--border);
+  color: var(--muted);
+}
+
+.card--blue .card__badge {
+  background: rgba(255,255,255,0.18);
+  color: rgba(255,255,255,0.85);
+}
+
+/* Gains grid */
+.gains-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+
+.gains-col {
+  padding: 0 0 20px;
+}
+
+.gains-col:first-child {
+  padding-right: 24px;
+  border-right: 1px solid var(--border);
+}
+
+.card--blue .gains-col:first-child {
+  border-right-color: rgba(255,255,255,0.15);
+}
+
+.gains-col:last-child { padding-left: 24px; }
+
+.gains-type {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+.card--blue .gains-type { color: rgba(255,255,255,0.55); }
+
+.gain-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.gain-label { font-size: 12px; color: var(--muted); }
+.card--blue .gain-label { color: rgba(255,255,255,0.6); }
+
+.gain-val {
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.card--blue .gain-val { color: #fff; }
+.gain-val--pos { color: var(--green); }
+.gain-val--neg { color: var(--red); }
+
+.gains-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 14px 0;
+}
+
+.card--blue .gains-divider { background: rgba(255,255,255,0.15); }
+
+.net-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.net-label { font-size: 12px; font-weight: 600; color: var(--text); }
+.card--blue .net-label { color: rgba(255,255,255,0.8); }
+
+.net-val {
+  font-family: 'DM Mono', monospace;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.card--blue .net-val { color: #fff; }
+.net-val--pos { color: var(--green); }
+.net-val--neg { color: var(--red); }
+
+/* Realised */
+.realised-section {
+  margin-top: 20px;
+  padding: 16px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.card--blue .realised-section { background: rgba(0,0,0,0.18); }
+
+.realised-label { font-size: 13px; font-weight: 600; }
+.card--blue .realised-label { color: rgba(255,255,255,0.9); }
+
+.realised-val {
+  font-family: 'DM Mono', monospace;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--text);
+}
+
+.card--blue .realised-val { color: #fff; }
+.realised-val--pos { color: var(--green); }
+.realised-val--neg { color: var(--red); }
+
+/* Savings */
+.savings-banner {
+  margin-top: 12px;
+  padding: 10px 16px;
+  background: rgba(200,255,87,0.12);
+  border: 1px solid rgba(200,255,87,0.3);
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  z-index: 1;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 680px) {
+  .card { padding: 20px; }
+  .gains-col:first-child { padding-right: 16px; }
+  .gains-col:last-child { padding-left: 16px; }
+}
+.card {
+  transition: transform 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 10px 30px rgba(0,0,0,0.25);
+}
+.savings-banner {
+  box-shadow:
+    0 0 18px rgba(200,255,87,0.15);
+}
